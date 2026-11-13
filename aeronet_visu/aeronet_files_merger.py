@@ -3,7 +3,8 @@ Script merging AERONET and AERONET-OC files of a given site into single CSV file
 
 The following files are loaded with :class:`aeronet_visu.data_loading.Read`:
 
-* AERONET-OC (``<site>_OC.lev<lev>``),
+* AERONET-OC version 3 (``<site>_OCv3.lev<lev>``) of the shared AERONET-OC database (``aeronet_oc_db``,
+  kept up to date by ``aeronet-oc-db update``; levels 1.5 and 2.0),
 * AERONET V3 AOD and SDA (``<site>_aod_V3.lev<lev>``, ``<site>_sda_V3.lev<lev>``),
 * AERONET V3 inversions (``<site>_rin_V3.lev<lev>``, ``<site>_vol_V3.lev<lev>``).
 
@@ -15,6 +16,7 @@ Outputs: ``test.csv`` (merged OC/aerosol), ``test_inv.csv``, ``test_aod.csv`` an
 import os
 import pandas as pd
 from aeronet_visu import data_loading as dl
+import aeronet_oc_db
 
 dir = '/DATA/ZIBORDI/DATA/L2h/'
 
@@ -27,9 +29,9 @@ site = sites[-3]
 lev = levs[-1]
 
 #-------------------------
-# AERONET-OC files
-ifile = os.path.abspath("/DATA/AERONET/OC/" + site + "_OC.lev" + lev)
-oc_df = dl.Read(ifile).read_aeronet_oc()
+# AERONET-OC files (version 3, shared database; the version 2 files of /DATA/AERONET/OC were removed)
+ifile = str(aeronet_oc_db.raw_file(site, "lev" + lev))
+oc_df = dl.Read(ifile).read_aeronet_ocv3()
 
 #-------------------------
 # AERONET SDA files
